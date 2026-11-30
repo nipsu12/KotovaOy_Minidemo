@@ -6,7 +6,8 @@ let appState = {
   sites: {},
   logs: [],
   isExceptionSimulated: false,
-  activeModalShiftId: null
+  activeModalShiftId: null,
+  selectedWorkerId: null
 };
 
 // Apufunktio: syväkopioi alkudatasta, jotta "Palauta alkutilaan" toimii halutusti
@@ -35,6 +36,7 @@ function resetApp() {
   appState.sites = fresh.sites;
   appState.isExceptionSimulated = false;
   appState.activeModalShiftId = null;
+  appState.selectedWorkerId = null;
   appState.logs = [
     {
       time: "08:00",
@@ -71,6 +73,12 @@ function handleWorkerChange(shiftId, newWorkerId) {
   }
 
   addLog(`Vastuuhenkilö vaihdettu (${site.name}): ${worker.name}.`, "info");
+  renderApp();
+}
+
+// Näyttää tai piilottaa työntekijän osaamisprofiilin klikattaessa
+function toggleWorkerProfile(workerId) {
+  appState.selectedWorkerId = appState.selectedWorkerId === workerId ? null : workerId;
   renderApp();
 }
 
@@ -262,7 +270,33 @@ function renderApp() {
     .map((worker) => {
       const assignedCount = evaluatedShifts.filter((s) => s.workerId === worker.id).length;
       const statusText = assignedCount > 0 ? `Vuorossa (${assignedCount} kohdetta)` : worker.status;
-      return `<li><strong>${worker.name}</strong> <span class="team-status">${statusText}</span></li>`;
+      const isExpanded = appState.selectedWorkerId === worker.id;
+
+      // Muunnetaan tuttujen kohteiden ID:t nimiksi
+      const familiarNames = worker.familiarSites
+        .map((siteId) => appState.sites[siteId]?.name)
+        .filter(Boolean)
+        .join(", ");
+
+      const detailsHtml = isExpanded
+        ? `
+          <div class="worker-details">
+            <div><strong>Rooli:</strong> ${worker.role}</div>
+            <div><strong>Osaaminen:</strong> ${worker.skills.join(" • ")}</div>
+            <div><strong>Tutut kohteet:</strong> ${familiarNames || "Ei vielä tuttuja kohteita"}</div>
+          </div>
+        `
+        : "";
+
+      return `
+        <li class="team-item">
+          <div class="team-row" onclick="toggleWorkerProfile('${worker.id}')" title="Klikkaa nähdäksesi osaamisen">
+            <strong class="worker-link">${worker.name} ${isExpanded ? "▲" : "▼"}</strong>
+            <span class="team-status">${statusText}</span>
+          </div>
+          ${detailsHtml}
+        </li>
+      `;
     })
     .join("");
 

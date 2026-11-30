@@ -9,6 +9,7 @@ const INITIAL_DATA = {
       id: "w1",
       name: "Mikko Lahtinen",
       role: "Palveluvastaava (2 v kokemus)",
+      skills: ["Perussiivous", "Yhdistelmäkoneet", "Ajokortti (B)"],
       experienceLevel: 2,
       familiarSites: ["s0", "s1", "s2", "s3"],
       status: "Vuorossa"
@@ -17,6 +18,7 @@ const INITIAL_DATA = {
       id: "w2",
       name: "Sari Korhonen",
       role: "Tiiminvetäjä (6 v kokemus)",
+      skills: ["Vaativa hygieniataso", "Hygieniapassi", "Perehdytys", "Ajokortti (B)"],
       experienceLevel: 3,
       familiarSites: ["s0", "s1", "s2", "s3"],
       status: "Valmiudessa / Vapaana"
@@ -25,6 +27,7 @@ const INITIAL_DATA = {
       id: "w3",
       name: "Aino Virtanen",
       role: "Siivooja (Uusi / Harjoittelija)",
+      skills: ["Perussiivous (perehdytys kesken)"],
       experienceLevel: 1,
       familiarSites: ["s3"], // Tuntee vain Hotelli Rantapuiston
       status: "Vapaana"

@@ -544,3 +544,40 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- KLIKATTAVA TYÖNTEKIJÄPROFIILI --- */
+.team-list li.team-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.team-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.worker-link {
+  color: var(--brand-navy);
+  text-decoration: underline;
+  text-decoration-color: rgba(19, 41, 61, 0.35);
+}
+
+.worker-link:hover {
+  color: var(--brand-accent);
+}
+
+.worker-details {
+  background-color: #f1f5f9;
+  border-left: 3px solid var(--brand-navy);
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
