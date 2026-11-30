@@ -57,7 +57,8 @@ Kuvaile, mitä teknologioita käytit ja mikä niiden rooli oli projektissasi.
 
 ## Toimiva sovellus
 
-![Kuvakaappaus sovelluksesta](img/screenshot.png)
+TÄTÄ EI OLE VIELÄ
+![Kuvakaappaus sovelluksesta](suunnitelma/img/screenshot.png)
 
 ## Tunnetut virheet / puutteet
 
@@ -65,14 +66,9 @@ Kuvaile, mitä teknologioita käytit ja mikä niiden rooli oli projektissasi.
 
 ## Lähteet ja kiitokset
 
-Listaa kaikki projektissa käyttämäsi lähteet, tutoriaalit, kuvat ja koodiesimerkit.
-
-Jos käytit ChatGPT:tä, GitHub Copilotia tai muuta tekoälytyökalua, mainitse se tässä ja kerro lyhyesti, miten se tuki työskentelyäsi.
-
 - [Lähteen tai tutoriaalin nimi](https://example.com/)
-- [Kuvalähde](https://example.com/)
 - Lucid AI (LucidChart):
-  - Tekoälyä käytetty syöttämällä halutut speksit tekoälylle (värit, laatikoiden koot, tekstit) sekä kuva piirretystä luonnoksesta.
+  - Tekoälyä käytetty syöttämällä halutut speksit tekoälylle (värit, laatikoiden koot ja tekstit) sekä kuva piirretystä luonnoksesta.
 
   ## Lisenssi
 
