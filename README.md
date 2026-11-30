@@ -37,6 +37,7 @@ Sovellus ratkaisee siivousalan työnjohdon kaksi yleisintä arjen ongelmaa:
 
 - Selainpohjainen toteutus (HTML, CSS, JS): Valittu siksi, että demo latautuu arvioijalle välittömästi GitHub Pagesista ilman erillisen palvelimen käynnistysviiveitä tai riippuvuusongelmia.
 - Vastuualueiden erottaminen: Koodi on jaettu kolmeen osaan: data.js (esimerkkiaineisto), logic.js (aikataulu- ja laatuennusteen laskentasäännöt) sekä app.js (käyttöliittymän päivitys ja käyttäjän toiminnot). Tämä mahdollistaa logiikan testaamista sekä jatkokehitystä.
+- Järjestelmä valvoo Kotova Oy:n palvelulupausta "Aina sama työntekijä" ja merkitsee sijaistukset automaattisesti laadunvalvontaan.
 - Tietoturva ja demoympäristö: Kaikki henkilö- ja kohdetiedot ovat täysin kuvitteellisia, eikä sovellus ole yhteydessä oikeisiin yritysjärjestelmiin.
 
 ## Teknologiat
