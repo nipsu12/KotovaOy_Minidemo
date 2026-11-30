@@ -50,6 +50,19 @@ function evaluateSchedule(shifts, workers, sites) {
     let qualityScore = 100;
     const riskReasons = [];
 
+    // Työntekijän vakiosiivooja tai sijaisjärjestely
+    const isRegularWorker = site.regularWorkerId === worker.id;
+    const regularWorker = workers.find((w) => w.id === site.regularWorkerId);
+
+    if (isRegularWorker) {
+      riskReasons.push(`✓ Vakiosiivooja (${worker.name}) — asiakaslupaus toteutuu`);
+    } else {
+      qualityScore -= 5;
+      riskReasons.push(
+        `Sijaisjärjestely (vakiosiivooja: ${regularWorker ? regularWorker.name : "ei nimetty"}) (-5 %)`
+      );
+    }
+
     // Aikatauluviive
     if (latenessMinutes > 0) {
       qualityScore -= 40;
