@@ -57,7 +57,6 @@ Kuvaile, mitä teknologioita käytit ja mikä niiden rooli oli projektissasi.
 
 ## Toimiva sovellus
 
-TÄTÄ EI OLE VIELÄ
 ![Kuvakaappaus sovelluksesta](suunnitelma/img/screenshot.png)
 
 ## Tunnetut virheet / puutteet
