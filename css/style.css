@@ -581,3 +581,149 @@ body {
   flex-direction: column;
   gap: 0.25rem;
 }
+/* --- YLÄREUNAN PONNAHDUSSANOMA (OK-PAINIKE) --- */
+.top-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.top-banner.hidden {
+  display: none;
+}
+
+.top-banner.banner-success {
+  background-color: #1b5e20;
+  color: #ffffff;
+}
+
+.top-banner.banner-alert {
+  background-color: #b71c1c;
+  color: #ffffff;
+}
+
+.top-banner.banner-info {
+  background-color: #1f4060;
+  color: #ffffff;
+}
+
+.top-banner-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-banner-ok {
+  background-color: #ffffff;
+  color: var(--brand-navy);
+  padding: 0.35rem 1rem;
+  font-weight: 700;
+}
+
+.btn-banner-ok:hover {
+  background-color: #e2e8f0;
+}
+
+/* --- i-INFOPAINIKKEET & INFOKUPLA --- */
+.btn-with-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+.info-btn:hover {
+  opacity: 0.8;
+  transform: scale(1.08);
+}
+
+.info-btn-light {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.info-popover {
+  position: absolute;
+  z-index: 1200;
+  width: 290px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 2px solid var(--brand-navy);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.info-popover.hidden {
+  display: none;
+}
+
+.btn-info-close {
+  margin-top: 0.6rem;
+  background-color: var(--brand-navy);
+  color: #ffffff;
+  border: none;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- VAHVISTETUN VUORON TILAKOHTA & PERUUTUSNAPPI --- */
+.confirmed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.confirmed-pill {
+  background-color: var(--ok-border);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+}
+
+.btn-undo {
+  background-color: #ffffff;
+  color: var(--text-muted);
+  border: 1px solid #94a3b8;
+  font-size: 0.82rem;
+  padding: 0.42rem 0.75rem;
+}
+
+.btn-undo:hover {
+  background-color: #f1f5f9;
+  color: var(--crit-text);
+  border-color: var(--crit-border);
+}

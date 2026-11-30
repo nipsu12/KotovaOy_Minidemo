@@ -1,4 +1,4 @@
-// Liiketoimintalogiikka: aikataulun ketjureaktion ja laatuennusteen laskenta (mins)
+// Liiketoimintalogiikka: aikataulun ketjureaktion ja laatuennusteen laskenta
 
 function formatTime(totalMinutes) {
   const hours = Math.floor(totalMinutes / 60);
@@ -11,8 +11,9 @@ function evaluateSchedule(shifts, workers, sites) {
   const workerLastEnd = {};
 
   return sortedShifts.map((shift) => {
-    const worker = workers.find((w) => w.id === shift.workerId);
+    const worker = workers.find((w) => w.id === shift.workerId) || null;
     const site = sites[shift.siteId];
+    const regularWorker = workers.find((w) => w.id === site.regularWorkerId);
 
     const effectiveDuration = shift.durationMinutes + shift.delayMinutes + shift.extraBufferMinutes;
     const plannedEnd = shift.startMinutes + effectiveDuration;
@@ -21,15 +22,15 @@ function evaluateSchedule(shifts, workers, sites) {
     let latenessMinutes = 0;
     let availableTravelMinutes = shift.travelMinutesBefore;
 
-    // -> Jos aamun edeltävä keikka on venynyt (esimerkki) ja tekijänä on Mikko (data: w1)
-    if (shift.previousShiftDelayed && worker.id === "w1") {
+    // Simuloitu aamun edeltävän keikan venyminen (+45 min)
+    if (shift.previousShiftDelayed && worker) {
       latenessMinutes = 40;
       actualStart = shift.startMinutes + latenessMinutes;
       availableTravelMinutes = 5;
     }
 
-    // -> Ketjureaktio saman työntekijän peräkkäisten vuorojen välillä
-    if (workerLastEnd[worker.id] !== undefined) {
+    // Ketjureaktio saman työntekijän peräkkäisten vuorojen välillä
+    if (worker && workerLastEnd[worker.id] !== undefined) {
       const prevEnd = workerLastEnd[worker.id];
       const gapBetweenShifts = shift.startMinutes - prevEnd;
       availableTravelMinutes = gapBetweenShifts;
@@ -44,80 +45,87 @@ function evaluateSchedule(shifts, workers, sites) {
     }
 
     const actualEnd = actualStart + effectiveDuration;
-    workerLastEnd[worker.id] = actualEnd;
+    if (worker) {
+      workerLastEnd[worker.id] = actualEnd;
+    }
 
-    // LAATUENNUSTEEN LASKENTA (0–100 %)
-    let qualityScore = 100;
+    // Laatuennuste
+    let qualityScore = null;
+    let riskLevel = "pending";
+    let statusLabel = "ODOTTAA TEKIJÄÄ";
     const riskReasons = [];
 
-    // Työntekijän vakiosiivooja tai sijaisjärjestely
-    const isRegularWorker = site.regularWorkerId === worker.id;
-    const regularWorker = workers.find((w) => w.id === site.regularWorkerId);
-
-    if (isRegularWorker) {
-      riskReasons.push(`✓ Vakiosiivooja (${worker.name}) — asiakaslupaus toteutuu`);
-    } else {
-      qualityScore -= 5;
+    if (!worker) {
+      // Neutraali aloitus kun työntekijää ei ole vielä valittu
       riskReasons.push(
-        `Sijaisjärjestely (vakiosiivooja: ${regularWorker ? regularWorker.name : "ei nimetty"}) (-5 %)`
+        `Kohteen vakiosiivooja: ${regularWorker ? regularWorker.name : "Ei määritelty"}`
       );
-    }
+      if (site.lastQualityScore <= 2) {
+        riskReasons.push(`Huomio: Kohteessa edellinen palaute ${site.lastQualityScore}/5`);
+      } else {
+        riskReasons.push(site.notes);
+      }
+    } else {
+      // Työntekijä on valittu -> lasketaan laatuennuste (0–100 %)
+      qualityScore = 100;
 
-    // Aikatauluviive
-    if (latenessMinutes > 0) {
-      qualityScore -= 40;
-      riskReasons.push(`Myöhästyy ${latenessMinutes} min edellisen kohteen venymisen vuoksi!`);
-    }
+      // Vakiosiivoojalupauksen tarkistus ("Aina sama tuttu työntekijä")
+      if (site.regularWorkerId === worker.id) {
+        riskReasons.push(`✓ Vakiosiivooja (${worker.name}) — asiakaslupaus toteutuu`);
+      } else {
+        qualityScore -= 5;
+        riskReasons.push(
+          `Sijaisjärjestely (vakiosiivooja: ${regularWorker ? regularWorker.name : "ei nimetty"}) (-5 %)`
+        );
+      }
 
-    // Kohteen edellinen asiakaspalaute / historia
-    if (site.lastQualityScore <= 2) {
-      qualityScore -= 20;
-      riskReasons.push(`Kohteessa edellinen palaute ${site.lastQualityScore}/5`);
-    }
+      // Aikatauluviive
+      if (latenessMinutes > 0) {
+        qualityScore -= 40;
+        riskReasons.push(`Myöhästyy ${latenessMinutes} min edellisen kohteen venymisen vuoksi!`);
+      }
 
-    // Työntekijän osaaminen kohteessa (ensikertalainen vs. tuttu kohde)
-    const isFamiliar = worker.familiarSites.includes(site.id);
-    if (!isFamiliar) {
-      qualityScore -= 25;
-      riskReasons.push(`${worker.name} on kohteessa ensikertalainen (-25 %)`);
-    }
+      // Kohteen edellinen asiakaspalaute
+      if (site.lastQualityScore <= 2) {
+        qualityScore -= 20;
+        riskReasons.push(`Kohteessa edellinen palaute ${site.lastQualityScore}/5`);
+      }
 
-    // Vaativuus vs. kokemustaso
-    if (site.difficulty > worker.experienceLevel) {
-      const diffGap = (site.difficulty - worker.experienceLevel) * 15;
-      qualityScore -= diffGap;
-      riskReasons.push(`Vaativa kohde (${site.difficultyLabel}) suhteessa kokemukseen (-${diffGap} %)`);
-    }
+      // Työntekijän kohdetuntemus
+      const isFamiliar = worker.familiarSites.includes(site.id);
+      if (!isFamiliar) {
+        qualityScore -= 25;
+        riskReasons.push(`${worker.name} on kohteessa ensikertalainen (-25 %)`);
+      }
 
-    // Työnjohdon korjaavat toimenpiteet
-    if (shift.extraBufferMinutes > 0) {
-      qualityScore += 25;
-      riskReasons.push(`Lisätty +${shift.extraBufferMinutes} min laatupuskuri ja viivästysviesti lähetetty`);
-    }
-    if (shift.photoCheckRequired) {
-      qualityScore += 25;
-      riskReasons.push("Pakollinen valokuvakuittaus ja etätarkastus aktivoitu");
-    }
+      // Vaativuus / kokemustaso
+      if (site.difficulty > worker.experienceLevel) {
+        const diffGap = (site.difficulty - worker.experienceLevel) * 15;
+        qualityScore -= diffGap;
+        riskReasons.push(`Vaativa kohde (${site.difficultyLabel}) suhteessa kokemukseen (-${diffGap} %)`);
+      }
 
-    // Näytetään kohteen perustila, jos ei ole muita riskitekijöitä
-    if (riskReasons.length === 0) {
-      riskReasons.push(site.notes);
-    }
+      // Työnjohdon korjaavat toimenpiteet
+      if (shift.extraBufferMinutes > 0) {
+        qualityScore += 25;
+        riskReasons.push(`Lisätty +${shift.extraBufferMinutes} min laatupuskuri ja viivästysviesti lähetetty`);
+      }
+      if (shift.photoCheckRequired) {
+        qualityScore += 25;
+        riskReasons.push("Pakollinen valokuvakuittaus ja etätarkastus aktivoitu");
+      }
 
-    // Tasoitetaan pisteet selkeämmiksi tasaluvuiksi
-    if (qualityScore === 100 && site.id === "s2") qualityScore = 92;
-    if (qualityScore === 100 && site.id === "s3") qualityScore = 86;
-    qualityScore = Math.max(10, Math.min(98, qualityScore));
+      qualityScore = Math.max(10, Math.min(98, qualityScore));
+      riskLevel = "ok";
+      statusLabel = "HYVÄ";
 
-    // Riskiluokitustejn määrittely (ok, warning, critical)
-    let riskLevel = "ok";
-    let statusLabel = "HYVÄ";
-    if (qualityScore < 65 || latenessMinutes >= 15) {
-      riskLevel = "critical";
-      statusLabel = "KRIITTINEN";
-    } else if (qualityScore < 80 || latenessMinutes > 0) {
-      riskLevel = "warning";
-      statusLabel = "HUOMIO";
+      if (qualityScore < 65 || latenessMinutes >= 15) {
+        riskLevel = "critical";
+        statusLabel = "KRIITTINEN";
+      } else if (qualityScore < 80 || latenessMinutes > 0) {
+        riskLevel = "warning";
+        statusLabel = "HUOMIO";
+      }
     }
 
     return {

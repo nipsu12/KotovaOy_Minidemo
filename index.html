@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>Kotova Oy — Työnjohdon tilannekuva</title>
+  <title>KOTOVA OY — Työnjohdon tilannekuva</title>
   <link rel="stylesheet" href="css/style.css" >
 </head>
 <body>
+  <!-- Yläreunan ponnahdusilmoitus (sis. OK-painike) -->
+  <div id="top-notification" class="top-banner hidden" role="status" aria-live="polite">
+    <div class="top-banner-inner">
+      <span id="top-notification-text"></span>
+      <button id="btn-notification-ok" class="btn btn-banner-ok">OK</button>
+    </div>
+  </div>
+
   <!-- Yläpalkki -->
   <header class="topbar">
     <div class="topbar-inner">
@@ -15,9 +23,18 @@
         <p id="current-date" class="subtitle">Ma 30.11.2026</p>
       </div>
       <div class="topbar-actions">
-        <button id="btn-simulate" class="btn btn-warning">
-          ⚡ Simuloi poikkeus (+45 min viivästys)
-        </button>
+        <div class="btn-with-info">
+          <button id="btn-simulate" class="btn btn-warning">
+            Simuloi poikkeus (aiheuttaa +45 min viivästys)
+          </button>
+          <button
+            type="button"
+            class="info-btn info-btn-light"
+            data-info="Testaa tilanteen, jossa aamuvuoro venyy 45 minuuttia ja aiheuttaa myöhästymis- sekä laaturiskin seuraavaan kohteeseen."
+            aria-label="Lisätietoa poikkeuksen simuloinnista"
+          >i</button>
+        </div>
+
         <button id="btn-reset" class="btn btn-outline">
           ↺ Palauta alkutilaan
         </button>
@@ -25,21 +42,45 @@
     </div>
   </header>
 
-  <main class="container">
+<main class="container">
     <!-- KPI-tilastorivi -->
     <section class="kpi-grid" aria-label="Päivän yhteenveto">
-      <div id="kpi-quality-card" class="kpi-card kpi-ok">
-        <span class="kpi-title">PÄIVÄN LAATUENNUSTE</span>
-        <div id="kpi-quality-value" class="kpi-value">88 % • HYVÄ</div>
+      <div id="kpi-quality-card" class="kpi-card">
+        <span class="kpi-title">
+          PÄIVÄN LAATUENNUSTE
+          <button
+            type="button"
+            class="info-btn"
+            data-info="Laskee vuorojen onnistumistodennäköisyyden aikataulun, tekijän osaamisen ja kohdehistorian perusteella."
+            aria-label="Lisätietoa laatuennusteesta"
+          >i</button>
+        </span>
+        <div id="kpi-quality-value" class="kpi-value">Työntekijöitä ei vielä asetettu</div>
       </div>
 
-      <div id="kpi-risk-card" class="kpi-card kpi-ok">
-        <span class="kpi-title">AVOIMET LAATU- JA AIKATAULURISKIT</span>
-        <div id="kpi-risk-value" class="kpi-value">0 kpl • NORMAALI</div>
+      <div id="kpi-risk-card" class="kpi-card">
+        <span class="kpi-title">
+          AVOIMET LAATU- JA AIKATAULURISKIT
+          <button
+            type="button"
+            class="info-btn"
+            data-info="Näyttää vuorot, joissa on myöhästymisvaara tai kohonnut reklamaatioriski."
+            aria-label="Lisätietoa riskeistä"
+          >i</button>
+        </span>
+        <div id="kpi-risk-value" class="kpi-value">0 kpl • Odottaa valintoja</div>
       </div>
 
-      <div id="kpi-shifts-card" class="kpi-card kpi-ok">
-        <span class="kpi-title">SUUNNITELLUT VUOROT</span>
+      <div id="kpi-shifts-card" class="kpi-card">
+        <span class="kpi-title">
+          SUUNNITELLUT VUOROT
+          <button
+            type="button"
+            class="info-btn"
+            data-info="Seuraa, kuinka moni päivän vuoroista on kiinnitetty ja vahvistettu työhön."
+            aria-label="Lisätietoa vuoroista"
+          >i</button>
+        </span>
         <div id="kpi-shifts-value" class="kpi-value">0 / 3 vahvistettu</div>
       </div>
     </section>
@@ -49,7 +90,15 @@
       <!-- Vasen palsta: Päivän siivousvuorot -->
       <div class="panel">
         <div class="panel-header">
-          <h2>PÄIVÄN SIIVOUSVUOROT</h2>
+          <h2>
+            PÄIVÄN SIIVOUSVUOROT
+            <button
+              type="button"
+              class="info-btn info-btn-light"
+              data-info="Valitse kohteeseen sopiva työntekijä pudotusvalikosta ja vahvista vuoro tai ratkaise mahdolliset poikkeamat."
+              aria-label="Lisätietoa siivousvuoroista"
+            >i</button>
+          </h2>
         </div>
         <div id="shifts-container" class="shifts-list">
           <!-- JavaScript täyttää vuorokortit tähän -->
@@ -60,7 +109,15 @@
       <aside class="sidebar">
         <div class="panel">
           <div class="panel-header">
-            <h2>TIIMIN VALMIUS</h2>
+            <h2>
+              TIIMIN VALMIUS
+              <button
+                type="button"
+                class="info-btn info-btn-light"
+                data-info="Klikkaa työntekijän nimeä nähdäksesi hänen erityispätevyytensä ja tutut asiakaskohteensa."
+                aria-label="Lisätietoa tiimin valmiudesta"
+              >i</button>
+            </h2>
           </div>
           <ul id="team-list" class="team-list">
             <!-- JavaScript täyttää työntekijät tähän -->
@@ -69,7 +126,15 @@
 
         <div class="panel">
           <div class="panel-header">
-            <h2>JÄRJESTELMÄN AUTOMAATIOLOKI</h2>
+            <h2>
+              JÄRJESTELMÄN AUTOMAATIOLOKI
+              <button
+                type="button"
+                class="info-btn info-btn-light"
+                data-info="Tallentaa aikaleimalla järjestelmän tekemät laskennat, hälytykset ja vuoromuutokset."
+                aria-label="Lisätietoa automaatiolokista"
+              >i</button>
+            </h2>
           </div>
           <ul id="log-list" class="log-list">
             <!-- JavaScript täyttää tapahtumalokin tähän -->
@@ -78,6 +143,12 @@
       </aside>
     </section>
   </main>
+
+  <!-- Pieni info-kupla, joka aukeaa i-nappia klikatessa -->
+  <div id="info-popover" class="info-popover hidden" role="tooltip">
+    <p id="info-popover-text"></p>
+    <button id="btn-close-info" class="btn-info-close">Selvä</button>
+  </div>
 
   <!-- Poikkeustilanteen hallintamodaali -->
   <div id="exception-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">

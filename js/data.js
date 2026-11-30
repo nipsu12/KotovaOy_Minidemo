@@ -1,5 +1,5 @@
 // Kuvitteelliset esimerkkitiedot Kotova Oy:n työnjohdon minidemoa varten
-// Ei sisällä oikeita henkilötietoja tai asiakastietoja.
+// Ei sisällä mitään oikeita henkilötietoja tai asiakastietoja.
 
 const INITIAL_DATA = {
   date: "Ma 30.11.2026",
@@ -12,7 +12,7 @@ const INITIAL_DATA = {
       skills: ["Perussiivous", "Yhdistelmäkoneet", "Ajokortti (B)"],
       experienceLevel: 2,
       familiarSites: ["s0", "s1", "s2", "s3"],
-      status: "Vuorossa"
+      status: "Vapaana"
     },
     {
       id: "w2",
@@ -21,7 +21,7 @@ const INITIAL_DATA = {
       skills: ["Vaativa hygieniataso", "Hygieniapassi", "Perehdytys", "Ajokortti (B)"],
       experienceLevel: 3,
       familiarSites: ["s0", "s1", "s2", "s3"],
-      status: "Valmiudessa / Vapaana"
+      status: "Vapaana"
     },
     {
       id: "w3",
@@ -81,40 +81,40 @@ const INITIAL_DATA = {
     {
       id: "shift-1",
       siteId: "s1",
-      workerId: "w1",
+      workerId: "",
       startMinutes: 10 * 60 + 30, // 10:30
       durationMinutes: 150,       // 2,5 h -> 13:00
       travelMinutesBefore: 25,
       delayMinutes: 0,
       extraBufferMinutes: 0,
       photoCheckRequired: false,
-      status: "Suunniteltu",
+      status: "Odottaa työntekijää",
       previousShiftDelayed: false // Simuloitu aamun venyminen (+45 min)
     },
     {
       id: "shift-2",
       siteId: "s2",
-      workerId: "w2",
+      workerId: "",
       startMinutes: 13 * 60 + 25, // 13:25
       durationMinutes: 95,        // -> 15:00
       travelMinutesBefore: 25,
       delayMinutes: 0,
       extraBufferMinutes: 0,
       photoCheckRequired: false,
-      status: "Suunniteltu",
+      status: "Odottaa työntekijää",
       previousShiftDelayed: false
     },
     {
       id: "shift-3",
       siteId: "s3",
-      workerId: "w3",
+      workerId: "",
       startMinutes: 15 * 60 + 20, // 15:20
       durationMinutes: 100,       // -> 17:00
       travelMinutesBefore: 20,
       delayMinutes: 0,
       extraBufferMinutes: 0,
       photoCheckRequired: false,
-      status: "Suunniteltu",
+      status: "Odottaa työntekijää",
       previousShiftDelayed: false
     }
   ]
