@@ -28,8 +28,8 @@ Sovellus ratkaisee siivousalan työnjohdon kaksi yleisintä arjen ongelmaa:
 
 ## Verkkolinkit
 
-- **Julkaistu sovellus:** [Lisää tähän GitHub Pages -osoite](https://yourusername.github.io/your-repository/)
-- **GitHub-repositorio:** [Lisää tähän repositorion osoite](https://github.com/yourusername/your-repository)
+- **Julkaistu sovellus:** [Lisää tähän GitHub Pages -osoite](https://nipsu12.github.io/KotovaOy_Minidemo/)
+- **GitHub-repositorio:** [Lisää tähän repositorion osoite](https://github.com/nipsu12/KotovaOy_Minidemo)
 
 ## Tietoja sovelluksesta
 
@@ -51,8 +51,8 @@ Kuvaile, mitä teknologioita käytit ja mikä niiden rooli oli projektissasi.
 ## Sovelluksen käyttö
 
 1. Avaa julkaistu sovellus yllä olevasta demolinkistä (tai avaa index.html selaimessa).
-2. Perustyönkulun testaus: Tarkastele päivän vuoroja. Vaihda jonkin vuoron tekijää pudotusvalikosta (esim. harjoittelija Aino Virtanen vaativaan kohteeseen Lääkärikeskus Medi) ja seuraa, miten laatuennuste ja riskiperustelut päivittyvät reaaliajassa. Vahvista vuoro klikkaamalla Vahvista vuoro.
-3. Poikkeustilanteen testaus: Klikkaa yläpalkista "Simuloi poikkeus: Aamuvuoro venyy +45 min".
+2. Perustyönkulun testaus: Tarkastele päivän vuoroja. Vaihda vuoron tekijää pudotusvalikosta (esim. harjoittelija Aino Virtanen vaativaan kohteeseen Lääkärikeskus Medi) ja seuraa, miten laatuennuste ja riskiperustelut päivittyvät reaaliajassa. Vahvista vuoro klikkaamalla Vahvista vuoro.
+3. Poikkeustilanteen testaus: Klikkaa yläpalkista "Simuloi poikkeus".
 4. Havaitut ketjureaktiot ja kriittinen laaturiski korostuvat punaisella. Klikkaa "Ratkaise poikkeus" ja kokeile eri korjausvaihtoehtoja (esim. vuoron siirto tiiminvetäjä Sari Korhoselle tai automaattisen asiakasviestin + tarkastuspuskurin aktivointi).
 5. Voit milloin tahansa palauttaa alkutilanteen klikkaamalla "Palauta alkutilaan".
 
@@ -64,9 +64,8 @@ Kuvaile, mitä teknologioita käytit ja mikä niiden rooli oli projektissasi.
 
 - Sovellus käyttää paikallista muistissa olevaa esimerkkiaineistoa (js/data.js), joten muutokset nollautuvat sivun uudelleenlatauksessa (tarkoituksellinen valinta demon testaamista varten).
 
-## Lähteet ja kiitokset
+## Lähteet
 
-- [Lähteen tai tutoriaalin nimi](https://example.com/)
 - Lucid AI (LucidChart):
   - Tekoälyä käytetty syöttämällä halutut speksit tekoälylle (värit, laatikoiden koot ja tekstit) sekä kuva piirretystä luonnoksesta.
 
