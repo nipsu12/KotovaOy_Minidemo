@@ -9,8 +9,8 @@
 Sovellus on Kotova Oy siivousyrityksen työnjohdolle suunnattu selaimessa toimiva toiminnanohjauksen (ERP) minidemo. Sen tavoitteena on varmistaa, että päivittäiset siivousvuorot hoidetaan sujuvasti, aikataulussa ja laadukkaasti.
 
 Sovellus ratkaisee siivousalan työnjohdon kaksi yleisintä arjen ongelmaa:
-1. **Aikataulujen ketjureaktio:** Yhden kohteen venyminen syö siirtymäaikaa seuraavilta kohteilta, jolloin myöhästymiset kertaantuvat päivän mittaan.
-2. **Ennakoimattomat laaturiskit:** Reklamaatioita syntyy tyypillisesti silloin, kun vaativaan tai aiemmin palautetta saaneeseen kohteeseen sijoitetaan kokematon sijainen tai aikataulu on liian tiukka.
+1. **Aikataulujen ketjureaktio:** Yhden kohteen venyminen vie siirtymäaikaa seuraavilta kohteilta, jolloin myöhästymiset kertyvät päivän mittaan.
+2. **Ennakoimattomat laaturiskit:** Reklamaatioita voi syntyä, kun vaativaan tai aiemmin palautetta saaneeseen kohteeseen sijoitetaan kokematon sijainen tai aikataulu on liian tiukka.
 
 ### Suunnitellut toiminnot
 
