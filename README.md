@@ -28,8 +28,8 @@ Sovellus ratkaisee siivousalan työnjohdon kaksi yleisintä arjen ongelmaa:
 
 ## Verkkolinkit
 
-- **Julkaistu sovellus:** [Lisää tähän GitHub Pages -osoite](https://nipsu12.github.io/KotovaOy_Minidemo/)
-- **GitHub-repositorio:** [Lisää tähän repositorion osoite](https://github.com/nipsu12/KotovaOy_Minidemo)
+- **Julkaistu sovellus:** [GitHub Pages -osoite](https://nipsu12.github.io/KotovaOy_Minidemo/)
+- **GitHub-repositorio:** [Repositorion osoite](https://github.com/nipsu12/KotovaOy_Minidemo)
 
 ## Tietoja sovelluksesta
 
